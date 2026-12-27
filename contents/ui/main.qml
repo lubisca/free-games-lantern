@@ -156,24 +156,33 @@ PlasmoidItem {
     compactRepresentation: MouseArea {
         onClicked: root.expanded = !root.expanded
 
-        Kirigami.Icon {
-            anchors.fill: parent
-            source: "applications-games"
-        }
-        Rectangle {
-            visible: root.novosNaoVistos > 0
-            anchors { right: parent.right; bottom: parent.bottom }
-            height: parent.height * 0.5
-            width: Math.max(height, numero.implicitWidth + 4)
-            radius: height / 2
-            color: Kirigami.Theme.highlightColor
-            PC3.Label {
-                id: numero
-                anchors.centerIn: parent
-                text: root.novosNaoVistos
-                color: Kirigami.Theme.highlightedTextColor
-                font.pixelSize: parent.height * 0.8
-                font.bold: true
+        Item {
+            anchors.centerIn: parent
+            width: Math.round(Math.min(parent.width, parent.height) * Plasmoid.configuration.tamanhoIcone / 100)
+            height: width
+
+            Kirigami.Icon {
+                anchors.fill: parent
+                source: "applications-games"
+            }
+            // 0 = número, 1 = ponto, 2 = nada
+            Rectangle {
+                readonly property bool ponto: Plasmoid.configuration.indicador === 1
+                visible: root.novosNaoVistos > 0 && Plasmoid.configuration.indicador !== 2
+                anchors { right: parent.right; bottom: parent.bottom }
+                height: Math.round(parent.height * (ponto ? 0.3 : 0.5))
+                width: ponto ? height : Math.max(height, numero.implicitWidth + 4)
+                radius: height / 2
+                color: Kirigami.Theme.highlightColor
+                PC3.Label {
+                    id: numero
+                    visible: !parent.ponto
+                    anchors.centerIn: parent
+                    text: root.novosNaoVistos
+                    color: Kirigami.Theme.highlightedTextColor
+                    font.pixelSize: parent.height * 0.8
+                    font.bold: true
+                }
             }
         }
     }

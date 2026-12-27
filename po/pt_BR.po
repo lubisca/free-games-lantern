@@ -75,3 +75,18 @@ msgstr "Até %1 (1 dia)"
 
 msgid "You have seen them all"
 msgstr "Você já viu todos"
+
+msgid "Icon size (%):"
+msgstr "Tamanho do ícone (%):"
+
+msgid "Indicator on icon:"
+msgstr "Indicador no ícone:"
+
+msgid "Number"
+msgstr "Número"
+
+msgid "Dot"
+msgstr "Ponto"
+
+msgid "None"
+msgstr "Nenhum"
