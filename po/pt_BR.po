@@ -31,9 +31,6 @@ msgstr "Geral"
 msgid "Invalid server response"
 msgstr "Resposta inválida do servidor"
 
-msgid "Made with AI (Claude)"
-msgstr "Feito com IA (Claude)"
-
 msgid "Mark as seen"
 msgstr "Marcar como já visto"
 

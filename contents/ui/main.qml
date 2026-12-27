@@ -217,7 +217,6 @@ PlasmoidItem {
                 horizontalAlignment: Text.AlignHCenter
                 text: (root.erro !== "" ? root.erro + " · " : "")
                       + i18n("Data:") + " <a href='https://www.gamerpower.com'>GamerPower.com</a>"
-                      + " · " + i18n("Made with AI (Claude)") + " · <a href='https://lubisca.carrd.co/'>Lubisca08</a>"
                 wrapMode: Text.WordWrap
                 onLinkActivated: link => Qt.openUrlExternally(link)
                 font: Kirigami.Theme.smallFont
