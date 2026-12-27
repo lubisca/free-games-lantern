@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="steam" type="Bool"><default>true</default></entry>
+    <entry name="epic" type="Bool"><default>true</default></entry>
+    <entry name="gog" type="Bool"><default>true</default></entry>
+    <entry name="outras" type="Bool"><default>false</default></entry>
+    <entry name="horas" type="Int"><default>3</default></entry>
+    <entry name="notificar" type="Bool"><default>true</default></entry>
+    <entry name="vistos" type="StringList"><default></default></entry>
+    <entry name="marcados" type="StringList"><default></default></entry>
+    <entry name="iniciado" type="Bool"><default>false</default></entry>
+  </group>
+</kcfg>

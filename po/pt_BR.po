@@ -1,0 +1,80 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1 to check"
+msgstr "%1 para ver"
+
+msgid "Alerts:"
+msgstr "Avisos:"
+
+msgid "Could not reach GamerPower (%1)"
+msgstr "Sem conexão com o GamerPower (%1)"
+
+msgid "Data:"
+msgstr "Dados:"
+
+msgid "Ending soon (%1)"
+msgstr "Termina em breve (%1)"
+
+msgid "Ends in less than 24 h (%1)"
+msgstr "Termina em menos de 24 h (%1)"
+
+msgid "Free"
+msgstr "Grátis"
+
+msgid "Free games"
+msgstr "Jogos grátis"
+
+msgid "General"
+msgstr "Geral"
+
+msgid "Invalid server response"
+msgstr "Resposta inválida do servidor"
+
+msgid "Made with AI (Claude)"
+msgstr "Feito com IA (Claude)"
+
+msgid "Mark as seen"
+msgstr "Marcar como já visto"
+
+msgid "New free game!"
+msgstr "Novo jogo grátis!"
+
+msgid "No end date"
+msgstr "Sem data de término"
+
+msgid "No free games to show"
+msgstr "Nenhum jogo grátis para mostrar"
+
+msgid "Notify me about new games"
+msgstr "Notificar quando aparecer jogo novo"
+
+msgid "Other stores"
+msgstr "Outras lojas"
+
+msgid "Others (itch.io, Ubisoft, etc.)"
+msgstr "Outras (itch.io, Ubisoft etc.)"
+
+msgid "Refresh every (hours):"
+msgstr "Atualizar a cada (horas):"
+
+msgid "Refresh now"
+msgstr "Atualizar agora"
+
+msgid "Show seen"
+msgstr "Mostrar vistos"
+
+msgid "Stores:"
+msgstr "Lojas:"
+
+msgid "Unmark"
+msgstr "Desmarcar"
+
+msgid "Until %1 (%2 days)"
+msgstr "Até %1 (%2 dias)"
+
+msgid "Until %1 (1 day)"
+msgstr "Até %1 (1 dia)"
+
+msgid "You have seen them all"
+msgstr "Você já viu todos"
