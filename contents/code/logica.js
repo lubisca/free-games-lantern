@@ -125,3 +125,26 @@ function organizar(lista, marcados, mostrarVistos) {
     });
     return itens;
 }
+
+// Número do jogo na Steam, só com nome idêntico (evita pegar nota de outro jogo)
+function idSteam(dados, nome) {
+    var itens = (dados && dados.items) || [];
+    for (var i = 0; i < itens.length; i++)
+        if (chave(itens[i].name) === chave(nome)) return itens[i].id;
+    return null;
+}
+
+// IUserReviewsService/GetAppReviews; com menos de 10 avaliações não mostra nota
+function nota(dados) {
+    var r = (dados && (dados.response || dados)) || {};
+    var q = r.query_summary;
+    if (!q) return null;
+    var positivas = Number(q.total_positive) || 0;
+    var total = positivas + (Number(q.total_negative) || 0);
+    if (total < 10) return null;
+    return { porcento: Math.round(100 * positivas / total), total: total };
+}
+
+function milhar(n) {
+    return String(n).replace(/\B(?=(\d{3})+$)/g, ".");
+}

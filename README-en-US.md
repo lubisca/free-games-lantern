@@ -13,7 +13,7 @@ Free games, right in your panel.
 
 A KDE Plasma 6 panel widget that shows free games from Steam, Epic Games, GOG and other stores.
 
-The original price is shown in Brazilian reais. A ≈ means it was converted from USD and is for reference only. You can mark games as seen, choose stores and get notified about new ones. The interface is in English, or Portuguese on pt-BR systems.
+The original price is shown in Brazilian reais. A ≈ means it was converted from USD and is for reference only. When a game is also on Steam, the share of positive player reviews is shown. You can mark games as seen, choose stores and get notified about new ones. The interface is in English, or Portuguese on pt-BR systems.
 
 ## Install
 

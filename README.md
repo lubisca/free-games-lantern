@@ -13,7 +13,7 @@ Jogos grátis direto no seu painel.
 
 Widget para o painel do KDE Plasma 6 que mostra os jogos grátis da Steam, Epic Games, GOG e outras lojas.
 
-O preço original aparece em reais. Quando ele é convertido do dólar, vem com ≈ e serve só de referência. Dá para marcar jogos como vistos, escolher as lojas e receber aviso quando aparecer um novo.
+O preço original aparece em reais. Quando ele é convertido do dólar, vem com ≈ e serve só de referência. Quando o jogo também está na Steam, aparece a porcentagem de avaliações positivas dos jogadores. Dá para marcar jogos como vistos, escolher as lojas e receber aviso quando aparecer um novo.
 
 ## Instalação
 

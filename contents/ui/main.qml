@@ -24,6 +24,7 @@ PlasmoidItem {
     readonly property int novosNaoVistos: Logica.organizar(jogos, marcados, false).length
     property var oficiais: ({})   // id -> preço em reais da própria loja
     property real dolar: 0
+    property var notas: ({})      // id -> { porcento, total }, avaliações da Steam
     property bool carregando: false
     property string erro: ""
 
@@ -58,12 +59,29 @@ PlasmoidItem {
                 if (v) guardarPreco(j.id, v);
             });
         });
-        todos.filter(j => Logica.loja(j.platforms) === "steam" && !oficiais[j.id]).forEach(j => {
+        // Jogos de outras lojas também são procurados na Steam, por causa da nota
+        todos.filter(j => !notas[j.id]).forEach(j => {
             buscarJson("https://store.steampowered.com/api/storesearch/?cc=BR&l=brazilian&term="
                        + encodeURIComponent(Logica.titulo(j.title)), d => {
-                var v = Logica.precoSteam(d, j.title);
-                if (v) guardarPreco(j.id, v);
+                if (Logica.loja(j.platforms) === "steam") {
+                    var v = Logica.precoSteam(d, j.title);
+                    if (v) guardarPreco(j.id, v);
+                }
+                var appid = Logica.idSteam(d, j.title);
+                if (appid) buscarNota(j.id, appid);
             });
+        });
+    }
+
+    function buscarNota(id, appid) {
+        var pedido = { appid: appid, languages: ["all"], purchase_type: 1, num_per_page: 1 };
+        buscarJson("https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/?input_json="
+                   + encodeURIComponent(JSON.stringify(pedido)), d => {
+            var n = Logica.nota(d);
+            if (!n) return;
+            var copia = Object.assign({}, notas);
+            copia[id] = n;
+            notas = copia;
         });
     }
 
@@ -329,6 +347,18 @@ PlasmoidItem {
                                         color: Kirigami.Theme.positiveTextColor
                                         font.bold: true
                                     }
+                                }
+                                PC3.Label {
+                                    readonly property var avaliacao: root.notas[linha.modelData.id]
+                                    visible: avaliacao !== undefined
+                                    Layout.fillWidth: true
+                                    text: avaliacao ? i18n("Steam: %1% positive (%2 reviews)", avaliacao.porcento, Logica.milhar(avaliacao.total)) : ""
+                                    elide: Text.ElideRight
+                                    font: Kirigami.Theme.smallFont
+                                    color: !avaliacao ? Kirigami.Theme.textColor
+                                         : avaliacao.porcento >= 70 ? Kirigami.Theme.positiveTextColor
+                                         : avaliacao.porcento >= 40 ? Kirigami.Theme.neutralTextColor
+                                         : Kirigami.Theme.negativeTextColor
                                 }
                                 PC3.Label {
                                     Layout.fillWidth: true

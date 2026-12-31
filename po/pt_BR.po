@@ -90,3 +90,6 @@ msgstr "Ponto"
 
 msgid "None"
 msgstr "Nenhum"
+
+msgid "Steam: %1% positive (%2 reviews)"
+msgstr "Steam: %1% positivas (%2 avaliações)"
