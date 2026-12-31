@@ -93,3 +93,12 @@ msgstr "Nenhum"
 
 msgid "Steam: %1% positive (%2 reviews)"
 msgstr "Steam: %1% positivas (%2 avaliações)"
+
+msgid "Mobile"
+msgstr "Celular"
+
+msgid "Mobile:"
+msgstr "Celular:"
+
+msgid "Show mobile games"
+msgstr "Mostrar jogos de celular"

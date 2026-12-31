@@ -6,6 +6,7 @@ import org.kde.kcmutils as KCM
 KCM.SimpleKCM {
     property alias cfg_tamanhoIcone: tamanho.value
     property alias cfg_indicador: indicador.currentIndex
+    property alias cfg_celular: celular.checked
     property alias cfg_steam: steam.checked
     property alias cfg_epic: epic.checked
     property alias cfg_gog: gog.checked
@@ -24,6 +25,7 @@ KCM.SimpleKCM {
         QQC2.CheckBox { id: epic; text: "Epic Games" }
         QQC2.CheckBox { id: gog; text: "GOG" }
         QQC2.CheckBox { id: outras; text: i18n("Others (itch.io, Ubisoft, etc.)") }
+        QQC2.CheckBox { id: celular; Kirigami.FormData.label: i18n("Mobile:"); text: i18n("Show mobile games") }
         QQC2.SpinBox { id: horas; Kirigami.FormData.label: i18n("Refresh every (hours):"); from: 1; to: 24 }
         QQC2.CheckBox { id: notificar; Kirigami.FormData.label: i18n("Alerts:"); text: i18n("Notify me about new games") }
     }

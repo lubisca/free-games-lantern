@@ -7,11 +7,20 @@ function loja(plataformas) {
     return "outras";
 }
 
-// Só jogos para PC, das lojas marcadas
+// O GamerPower marca no título, nas plataformas ou na descrição
+function celular(j) {
+    var p = j.platforms || "";
+    return /\((mobile|android|ios)\b/i.test(j.title || "")
+        || (/android|\bios\b/i.test(p) && !/\bpc\b/i.test(p))
+        || /mobile version|\bandroid\b|\biphone\b/i.test(j.description || "");
+}
+
+// Jogos das lojas marcadas
 function filtrar(lista, ativas) {
     return lista.filter(function (j) {
         return /pc|steam|epic|gog|itch|drm-free/i.test(j.platforms || "")
-            && ativas[loja(j.platforms)];
+            && ativas[loja(j.platforms)]
+            && (ativas.celular !== false || !celular(j));
     });
 }
 

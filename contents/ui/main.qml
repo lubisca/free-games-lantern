@@ -16,7 +16,8 @@ PlasmoidItem {
         steam: Plasmoid.configuration.steam,
         epic: Plasmoid.configuration.epic,
         gog: Plasmoid.configuration.gog,
-        outras: Plasmoid.configuration.outras
+        outras: Plasmoid.configuration.outras,
+        celular: Plasmoid.configuration.celular
     })
     property var marcados: Array.from(Plasmoid.configuration.marcados)
     property bool mostrarVistos: false
@@ -328,12 +329,30 @@ PlasmoidItem {
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 spacing: Kirigami.Units.smallSpacing
-                                PC3.Label {
+                                RowLayout {
                                     Layout.fillWidth: true
-                                    text: Logica.titulo(linha.modelData.title)
-                                    textFormat: Text.PlainText
-                                    elide: Text.ElideRight
-                                    font.bold: true
+                                    PC3.Label {
+                                        Layout.fillWidth: true
+                                        text: Logica.titulo(linha.modelData.title)
+                                        textFormat: Text.PlainText
+                                        elide: Text.ElideRight
+                                        font.bold: true
+                                    }
+                                    Rectangle {
+                                        visible: Logica.celular(linha.modelData)
+                                        Layout.preferredWidth: etiqueta.implicitWidth + Kirigami.Units.largeSpacing
+                                        Layout.preferredHeight: etiqueta.implicitHeight + 2
+                                        radius: Kirigami.Units.smallSpacing
+                                        color: "transparent"
+                                        border.color: Kirigami.Theme.neutralTextColor
+                                        PC3.Label {
+                                            id: etiqueta
+                                            anchors.centerIn: parent
+                                            text: i18n("Mobile")
+                                            color: Kirigami.Theme.neutralTextColor
+                                            font: Kirigami.Theme.smallFont
+                                        }
+                                    }
                                 }
                                 RowLayout {
                                     PC3.Label {
